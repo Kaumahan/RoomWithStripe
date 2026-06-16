@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as BaseVerifier;
+
+class VerifyCsrfToken extends BaseVerifier
+{
+    /**
+     * The URIs that should be excluded from CSRF verification.
+     *
+     * @var array
+     */
+    protected $except = [
+        'api/user',
+        'api/user/{howCanIManageTheWildCard}',
+        'api/user/{howCanIManageTheWildCard}/delete',
+        'stripe/webhook',
+    ];
+}
+
+?>
